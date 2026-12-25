@@ -191,3 +191,23 @@ html:not(.desert-ok) .film__stage, html:not(.logo-pose) .film__stage { backgroun
 }
 @media (max-aspect-ratio: 9/10) and (max-height: 760px) { .hero .hero__sub { display: none; } }
 @media (min-aspect-ratio: 9/10) and (max-height: 640px), (min-aspect-ratio: 9/10) and (max-width: 1000px) { .hero .hero__sub { display: none; } .hero__bl { top: calc(var(--hdr) + 2vh); } .hero__role { font-size: clamp(26px, 3.9vw, 48px); } .hero__cta { margin-top: 14px; } }
+
+/* ===== téléphone : même composition que sur ordinateur (texte en haut sur le ciel, logo au centre, nom debout dans le sable) ===== */
+@media (max-aspect-ratio: 9/10) {
+  .hero .nom { bottom: 4vh; }
+  .hero__bl { top: calc(var(--hdr) + 14px); bottom: auto; right: var(--pad); width: auto; }
+  .hero__bl::before { content: none; }
+  .hero__role { font-size: clamp(30px, 8.6vw, 40px); color: var(--encre); line-height: 1; }
+  .hero .hero__sub { font-size: 15.5px; line-height: 1.42; margin-top: 10px; color: #2E241E; max-width: 26em; }
+  .hero__cta { margin-top: 16px; }
+  .hero .btn { color: var(--creme); } .hero .btn::before { background: var(--encre); } .hero .btn:hover::before { background: #3A2A22; }
+  .hero .lnk { color: var(--encre); --line-2: rgba(20, 17, 15, .45); }
+  .sans3d .hero__role { color: var(--creme); } .sans3d .hero .hero__sub { color: #DDD6C5; } .sans3d .hero .btn { color: var(--encre); } .sans3d .hero .btn::before { background: var(--creme); } .sans3d .hero .lnk { color: var(--creme); }
+  /* chapitres du film : le texte sur un fondu plus court, la 3D garde la moitié haute */
+  .film__veil { background: linear-gradient(180deg, transparent 50%, var(--nuit) 70%); }
+  .cap { bottom: 28px; }
+  .cap .d2 { font-size: clamp(34px, 9.4vw, 44px); line-height: 1.02; margin-bottom: 14px; }
+  .cap .p { font-size: 15.5px; line-height: 1.5; }
+  .cap .cap__outils { margin-top: 16px; font-size: 15px; }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 700px) { .hero .hero__sub { display: none; } }

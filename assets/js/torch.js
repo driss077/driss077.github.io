@@ -18,7 +18,7 @@
 })();
 
 /* Place du logo dans l'accueil, partagée par l'ouverture et la 3D (e : échelle ; m… : écran étroit) */
-window.CADRE = { x: .42, y: (z) => 331 * z - 175, e: 1.16, mx: .04, my: 330 };
+window.CADRE = { x: .42, y: (z) => 331 * z - 175, e: 1.16, mx: .04, my: 40 };
 
 /* Ouverture : l'étoile s'allume, le trait part, la tige se pose, le nom monte. Le logo rejoint ensuite sa place exacte dans l'accueil, où la version 3D prend le relais.
    Un clic ou une touche passe l'ouverture ; un lien direct vers un projet ou une section aussi. */
@@ -33,7 +33,7 @@ window.CADRE = { x: .42, y: (z) => 331 * z - 175, e: 1.16, mx: .04, my: 330 };
     const t = 'cubic-bezier(.7,0,.15,1)', f = (e, k, d, x = {}) => e.animate(k, { duration: d, easing: t, fill: 'forwards', ...x });
     if (!doux || !H.classList.contains('ready3d')) { H.classList.add('logo-pose'); f(o, [{ opacity: 1 }, { opacity: 0 }], 450).onfinish = () => o.remove(); return; }
     // même calcul de cadrage que hero3d.js
-    const w = innerWidth, h = innerHeight, D = Math.tan(Math.PI / 12) * 3000, demi = D * w / h, etroit = w / h < .9, px = h / 2 / D, ech = (etroit ? Math.min(.66, demi / 600) : Math.min(1.06, demi / 1230)) * CADRE.e * px;
+    const w = innerWidth, h = innerHeight, D = Math.tan(Math.PI / 12) * 3000, demi = D * w / h, etroit = w / h < .9, px = h / 2 / D, ech = (etroit ? Math.min(.54, demi / 690) : Math.min(1.06, demi / 1230)) * CADRE.e * px;
     const cx = w / 2 + (etroit ? CADRE.mx * demi : demi * CADRE.x) * px, cy = h / 2 - (etroit ? CADRE.my : CADRE.y(ech / px)) * px, r = signe.getBoundingClientRect(), z = 660 * ech / r.height;
     f(nom, [{ opacity: 1 }, { opacity: 0 }], 260); o.classList.add('part');
     signe.animate([{ transform: 'none' }, { transform: `translate(${cx - r.left - r.width / 2}px, ${cy - r.top - r.height / 2}px) scale(${z * .965}, ${z})` }], { duration: 1050, easing: t, fill: 'forwards' });

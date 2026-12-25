@@ -169,16 +169,16 @@ export function creerDesert(THREE, renderer, { mobile, calme }) {
   // ---- mise en place : tout part de l'écran, puis se traduit en mètres de sable ----
   let asp = 1, hor = -.28, M = [0, 0, 0], logo = { x: .4, y: .2 }, posés = [];
   function taille(w, h) {
-    asp = w / h; const etroit = asp < .9, tel = etroit; hor = tel ? .15 : -.3;
+    asp = w / h; const etroit = asp < .9, tel = etroit; hor = tel ? -.12 : -.3;
     cam.aspect = asp; cam.updateProjectionMatrix(); const P = cam.projectionMatrix.elements; P[0] = F / asp; P[5] = F; P[9] = -hor; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     ciel.material.uniforms.uV.value.set(asp / F, 1 / F, hor); U.uK.value = asp / F * 1.12; vent.material.uniforms.uPx.value = h * renderer.getPixelRatio();
     // le logo, à la place exacte de CADRE
-    const demi = DEMI * asp, z = (etroit ? Math.min(.66, demi / 600) : Math.min(1.06, demi / 1230)) * CADRE.e, e = z / DEMI * Z_LOGO / F; logo.x = etroit ? CADRE.mx : CADRE.x; logo.y = (etroit ? CADRE.my : CADRE.y(z)) / DEMI; logo.r = 330 * z / DEMI;
+    const demi = DEMI * asp, z = (etroit ? Math.min(.54, demi / 690) : Math.min(1.06, demi / 1230)) * CADRE.e, e = z / DEMI * Z_LOGO / F; logo.x = etroit ? CADRE.mx : CADRE.x; logo.y = (etroit ? CADRE.my : CADRE.y(z)) / DEMI; logo.r = 330 * z / DEMI;
     const X = logo.x * asp / F * Z_LOGO, Y = OEIL + (logo.y - hor) / F * Z_LOGO; monument.position.set(X, Y, -Z_LOGO); monument.scale.setScalar(e);
     M = [X, Z_LOGO, 0]; M[2] = Y - 331 * e + .05 * 660 * e - relief(X, Z_LOGO, M); U.uM.value.set(...M); U.uC.value.set(X, Y, -Z_LOGO, e);
     // le nom : une ligne sur grand écran, deux rangs sur téléphone
     const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || Math.max(20, Math.min(56, w * .04)), util = w - 2 * pad; let em, L;
-    if (tel) { em = Math.min(util / 2.12, h * .175); L = [[pad, .575 * h, em], [w - pad - 1.95 * em, .705 * h, em]]; }
+    if (tel) { em = Math.min(util / 2.12, h * .175); L = [[pad, .815 * h, em], [w - pad - 1.95 * em, .94 * h, em]]; }
     else { em = Math.min(util / 4.2, h * .36); const g = Math.max(pad, (w - 4.2 * em) / 2); L = [[g, .862 * h, em], [w - g - 1.955 * em, .862 * h, em]]; }
     posés = L.map(([x, y, em], i) => { const nx = x / w * 2 - 1, ny = 1 - y / h * 2, s = em / h * 2; let d = OEIL * F / (hor - ny), b = 0; for (let k = 0; k < 4; k++) { b = 0; for (let q = 0; q < 8; q++) for (const a of [0, .5]) b += relief((nx + s * 2 / asp * q / 7) * asp / F * (d - a), d - a, M) / 16; b += .012; d = (OEIL - b) * F / (hor - ny); }
       const e = s * d / F, X = nx * asp / F * d; mots[i].g.position.set(X, b, -d); mots[i].g.scale.setScalar(e); (i ? U.uB : U.uA).value.set(X, b, e, 0); return d; });

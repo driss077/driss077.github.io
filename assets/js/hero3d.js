@@ -99,11 +99,11 @@ async function start() {
     return 0;
   }
   const entre = (T, u) => { const i = Math.min(4, Math.floor(u)), k = i < 4 ? ease((u - i - .82) / .18) : 0; return mix(T[i], T[Math.min(4, i + 1)], k); };
-  let w = 0, h = 0, etroit = false, demi = 1, taille = 1;
+  let w = 0, h = 0, etroit = false, demi = 1, taille = 1, film3 = 1;
   const size = () => {
     w = stage.clientWidth; h = stage.clientHeight; etroit = w / h < .9;
     renderer.setPixelRatio(finesse()); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    const H = Math.tan(cam.fov * Math.PI / 360) * 3000; demi = H * cam.aspect; taille = etroit ? Math.min(.66, demi / 600) : Math.min(1.06, demi / 1230);
+    const H = Math.tan(cam.fov * Math.PI / 360) * 3000; demi = H * cam.aspect; taille = etroit ? Math.min(.54, demi / 690) : Math.min(1.06, demi / 1230); film3 = etroit ? Math.min(.74, demi / 500) : taille;
     desert.taille(w, h);
   };
   size(); addEventListener('resize', size);
@@ -130,8 +130,8 @@ async function start() {
     const f = entre(FOND, cu); fondCouleur.copy(NOIR).lerp(ROUGE, f);
     const nom = f > .5 ? 'rouge' : 'encre'; if (nom !== fondNom) { fondNom = nom; document.documentElement.dataset.fond = nom; }
     film.style.setProperty('--fond', fondCouleur.getStyle());
-    const hero = 1 - ease((cu - .5) / .5), z = taille * mix(1, CADRE.e, hero);
-    place.scale.setScalar(z); place.position.set(etroit ? CADRE.mx * demi * hero : demi * mix(.54, CADRE.x, hero), etroit ? mix(330, CADRE.my, hero) : mix(20, CADRE.y(taille * CADRE.e), hero), 0);
+    const hero = 1 - ease((cu - .5) / .5), z = mix(film3, taille * CADRE.e, hero);
+    place.scale.setScalar(z); place.position.set(etroit ? CADRE.mx * demi * hero : demi * mix(.54, CADRE.x, hero), etroit ? mix(290, CADRE.my, hero) : mix(20, CADRE.y(taille * CADRE.e), hero), 0);
     film.style.setProperty('--hero', hero.toFixed(3));
     rx += (my * .12 - rx) * .05; ry += (mx * .22 - ry) * .05;
     const respire = reduce ? 0 : Math.sin(now / 2600) * .1;
