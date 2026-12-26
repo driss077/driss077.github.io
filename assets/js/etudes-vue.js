@@ -10,6 +10,9 @@
   const pres = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { chargePolices(); monte(e.target); pres.unobserve(e.target); } }), { rootMargin: '1200px' });
   const joue = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { monte(e.target.closest('.et'))(); joue.unobserve(e.target); } }), { threshold: .45 });
   arts.forEach((a) => { pres.observe(a); joue.observe(a.querySelector('.et__vue')); });
+  // téléphone : chaque démo garde sa mise en page d'ordinateur (700 px), réduite à la largeur de la feuille
+  const ajuste = () => arts.forEach((a) => { if (innerWidth > 860) { a.style.removeProperty('--s'); return; } const v = a.querySelector('.et__vue'); a.style.setProperty('--s', (v.clientWidth / 700).toFixed(4)); });
+  ajuste(); addEventListener('resize', ajuste, { passive: true });
 
   /* ---------- les grains ---------- */
   const bloc = document.querySelector('.eta'), cv = bloc.querySelector('canvas'), pas = [...bloc.querySelectorAll('.eta__pas li')], x = cv.getContext('2d'), S = ETUDES_MOTIFS.SEG, N = S.length;

@@ -213,6 +213,13 @@ def repondre(question, seuil=0.06):
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { chargePolices(); o.disconnect(); } }, { rootMargin: '1600px' }).observe(vit);
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) monte(e.target); const g = gestes.get(e.target); if (g) g.vu = e.intersectionRatio > .3; }), { rootMargin: '300px', threshold: [0, .35] });
     cartes.forEach((c) => io.observe(c)); new ResizeObserver(() => cartes.forEach(mesure)).observe(vit);
+    // téléphone : la vitrine devient un carrousel ; repères et compteur sous les cartes
+    const nav = document.createElement('div'); nav.className = 'vit-nav'; nav.setAttribute('aria-hidden', 'true');
+    nav.innerHTML = `<span class="vit-nav__n"><b>01</b> / ${String(cartes.length).padStart(2, '0')}</span><span class="vit-nav__pts">${cartes.map(() => '<i></i>').join('')}</span><span class="vit-nav__aide">Glissez</span>`;
+    vit.after(nav); const pts = $$('i', nav), num = $('b', nav);
+    const actif = () => { const x = vit.scrollLeft, w = cartes[0].offsetWidth + (parseFloat(getComputedStyle(vit).columnGap) || 0); const i = Math.max(0, Math.min(cartes.length - 1, Math.round(x / (w || 1)))); pts.forEach((p, j) => p.classList.toggle('on', j === i)); num.textContent = String(i + 1).padStart(2, '0'); if (x > 8) nav.classList.add('vu'); };
+    vit.addEventListener('scroll', actif, { passive: true }); actif();
+    pts.forEach((p, j) => p.addEventListener('click', () => vit.scrollTo({ left: cartes[j].offsetLeft - cartes[0].offsetLeft, behavior: 'smooth' })));
     // un seul produit bouge à la fois, à tour de rôle
     let k = 0; if (!calme) setInterval(() => { if (document.hidden || ouvert()) return; const vus = cartes.map((c) => gestes.get(c)).filter((g) => g && g.vu); if (vus.length) vus[k++ % vus.length].fn(); }, 1500);
   }

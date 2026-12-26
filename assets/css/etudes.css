@@ -98,3 +98,17 @@
 }
 @media (min-width: 861px) and (max-height: 760px) { .et { position: relative; } }
 @media (prefers-reduced-motion: reduce) { .fo__b em { animation: none; } .et { position: relative; } }
+
+/* ===== téléphone : les feuilles s'empilent comme sur ordinateur, la démo en miniature sous le texte ===== */
+@media (max-width: 860px) {
+  .et { position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 0; margin-top: 0; padding: 76px 16px 0; grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 18px; border-radius: 18px 18px 0 0; }
+  .et__txt { gap: 8px; grid-template-rows: none; align-content: start; }
+  .et__type { font-size: 14px; }
+  .et__nom, .p-scoring .et__nom, .p-sunudiag .et__nom { font-size: 40px; } .p-hpc .et__nom { font-size: 52px; } .p-debruitage .et__nom { font-size: 36px; }
+  .et__pitch { font-size: 16px; line-height: 1.38; }
+  .et__res { margin-top: 4px; } .et__res b { font-size: 30px; } .et__res span { font-size: 14px; }
+  .et__voir { min-height: 42px; padding: 0 18px; font-size: 15px; margin-top: 6px; }
+  .et__vue { position: relative; align-self: stretch; overflow: visible; }
+  .et__vue .prod { width: 700px; transform-origin: 0 0; transform: scale(var(--s, .5)); border-radius: 20px; }
+}
+@media (max-width: 860px) and (max-height: 700px) { .et__pitch { display: none; } }

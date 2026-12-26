@@ -211,3 +211,33 @@ html.cas-ouvert { overflow: hidden; }
   .cas > .cas__tete { padding-bottom: 150px; } .cas > .cas__tete + .cas__demo .cas__essai { margin-top: -100px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .prod *, .vc * { transition: none !important; } }
+
+/* ===== téléphone : la vitrine garde l'esprit de l'ordinateur ===== */
+.vit-nav { display: none; }
+@media (max-width: 860px) {
+  #projets { padding-left: 0; padding-right: 0; }
+  #projets > .projets-t { padding-inline: var(--pad); }
+  .vitrine { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84vw, 380px); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 4px var(--pad) 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .vitrine::-webkit-scrollbar { display: none; }
+  .vc, .vc.p-sandaga, .vc.p-vigie, .vc.p-xaalis, .vc.p-marche, .vc.p-guichet, .vc.p-hivernage, .vc.p-alinea { grid-column: auto; scroll-snap-align: start; flex-direction: column; height: min(560px, 74vh); min-height: 480px; --base: 820; padding-top: 0; }
+  .vc.p-xaalis, .vc.p-marche { --base: 560; height: min(560px, 74vh); }
+  .vc.p-marche { padding-top: 44px; }
+  .vc.p-sandaga .vc__txt { width: 100%; } .vc.p-sandaga .vc__motif { left: 0; top: 46%; } .vc.p-sandaga .vc__vue { margin: 0 0 0 18px; }
+  .vc__vue, .vc.p-vigie .vc__vue, .vc.p-guichet .vc__vue, .vc.p-hivernage .vc__vue, .vc.p-alinea .vc__vue { margin: 0 0 0 18px; }
+  .vc.p-xaalis .vc__vue, .vc.p-marche .vc__vue { margin: 0 -4% 0 8%; }
+  .vc__txt { padding: 22px 20px 18px; gap: 6px; }
+  .vc__type { font-size: 13.5px; }
+  .vc__nom, .vc.p-xaalis .vc__nom, .vc.p-sandaga .vc__nom, .vc.p-marche .vc__nom { font-size: 40px; line-height: .98; }
+  .vc.p-guichet .vc__nom { font-size: 50px; line-height: .86; }
+  .vc__pitch { font-size: 16px; line-height: 1.35; margin-top: 2px; }
+  .vc__voir { margin-top: 10px; min-height: 42px; padding: 0 18px; font-size: 15px; }
+  .vc__ech { border-radius: 10px; }
+  .vit-nav { display: flex; align-items: center; gap: 16px; padding: 18px var(--pad) 0; font-size: 14px; color: var(--tx-2); font-variant-numeric: tabular-nums; }
+  .vit-nav__n b { color: var(--tx); font-weight: 600; }
+  .vit-nav__pts { display: flex; gap: 6px; flex: 1; }
+  .vit-nav__pts i { width: 6px; height: 6px; border-radius: 3px; background: var(--line-2); transition: width .35s var(--ease), background .35s; cursor: pointer; }
+  .vit-nav__pts i.on { width: 22px; background: var(--tx); }
+  .vit-nav__aide { transition: opacity .4s; } .vit-nav.vu .vit-nav__aide { opacity: 0; }
+  .vit-nav__aide::after { content: " \2192"; display: inline-block; animation: glisse 1.6s ease-in-out infinite; }
+  @keyframes glisse { 50% { transform: translateX(5px); } }
+}
