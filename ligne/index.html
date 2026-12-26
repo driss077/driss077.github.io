@@ -2,164 +2,40 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La ligne · Idrissa Diassé</title>
-<meta name="description" content="Vingt matchs professionnels suivis dix fois par seconde. Ce qui annonce un tir, c’est la défense qui recule, pas l’espace entre ses joueurs.">
-<meta name="theme-color" content="#14110F">
-<link rel="icon" href="../assets/img/signe-icone.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La ligne</title>
+<meta name="description" content="Rejouez vingt matchs professionnels vus depuis la ligne défensive : les moments où elle recule, le risque de tir seconde par seconde, le portrait des équipes et un simulateur.">
+<meta name="theme-color" content="#1F35E0">
+<link rel="icon" href="icones/signe.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="manifest" href="app.webmanifest">
 <link rel="canonical" href="https://idrissa-diasse.vercel.app/ligne/">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="La ligne : ce qui trahit une défense avant le tir">
-<meta property="og:description" content="Une étude sur 20 matchs professionnels, avec les données et le code.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="La ligne : revoir un match depuis la défense">
+<meta property="og:description" content="Vingt matchs rejoués, le risque de tir seconde par seconde, treize défenses comparées et un simulateur.">
 <meta property="og:url" content="https://idrissa-diasse.vercel.app/ligne/">
 <meta property="og:image" content="https://idrissa-diasse.vercel.app/ligne/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Geist+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="ligne.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="saut" href="#contenu">Aller au contenu</a>
-<header class="tete">
-  <a class="marque" href="../"><img src="../assets/img/signe-creme.svg" alt="" width="25" height="26">Idrissa Diassé</a>
-  <nav aria-label="Navigation"><a href="#resultat">Résultat</a><a href="#methode">Méthode</a><a href="#limites">Limites</a><a href="#code">Code</a></nav>
+<a class="saut" href="#vue">Aller au contenu</a>
+<header class="barre">
+  <a class="logo" href="#/matchs"><img src="icones/signe.svg" alt="" width="34" height="34"><span>La ligne</span></a>
+  <nav class="menu" aria-label="Application">
+    <a href="#/matchs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM12 5v14M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6"/></svg><span>Matchs</span></a>
+    <a href="#/equipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l4 2 4-2 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg><span>Équipes</span></a>
+    <a href="#/simulateur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/></svg><span>Simulateur</span></a>
+    <a href="#/etude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Étude</span></a>
+  </nav>
+  <button class="installer" type="button" hidden>Installer</button>
+  <a class="auteur" href="../">par Idrissa Diassé</a>
 </header>
-
-<main id="contenu">
-<section class="ouverture">
-  <div class="titre">
-    <h1>Avant le tir, la&nbsp;ligne recule.</h1>
-    <p>Vingt matchs professionnels, chaque joueur localisé dix fois par seconde. J’ai cherché ce qui trahit une défense dans les dix secondes qui précèdent un tir.</p>
-  </div>
-
-  <div class="rejeu" id="rejeu">
-    <div class="onglets" role="group" aria-label="Choisir une séquence"></div>
-    <div class="terrain"><canvas role="img" aria-label="Séquence de jeu vue de dessus, avec la ligne défensive reliée en rouge"></canvas></div>
-    <div class="commande">
-      <button type="button" class="lire" aria-label="Lecture">Lecture</button>
-      <input type="range" min="0" value="0" step="1" aria-label="Avancer dans la séquence">
-      <output class="temps"></output>
-    </div>
-    <div class="cadran">
-      <p class="recit" aria-live="polite"></p>
-      <dl>
-        <div><dt>Recul de la ligne</dt><dd data-v="recul"></dd></div>
-        <div><dt>Plus grand espace</dt><dd data-v="espace"></dd></div>
-        <div class="fort"><dt>Risque de tir dans les 10&nbsp;s</dt><dd data-v="risque"></dd></div>
-      </dl>
-    </div>
-    <ul class="legende"><li><i class="l-def"></i>Ligne défensive</li><li><i class="l-aut"></i>Reste de la défense</li><li><i class="l-att"></i>Attaque</li><li><i class="l-ext"></i>Hors caméra, position estimée</li></ul>
-  </div>
-</section>
-
-<section class="papier" id="resultat">
-  <div class="cadre deux">
-    <div class="texte colle">
-      <h2>L’espace entre les défenseurs trompe. Leur recul, non.</h2>
-      <p>À la télévision, on entoure le trou dans la défense. C’est la première chose que j’ai testée. À distance égale du but, les secondes où l’espace est le plus grand sont suivies de <strong>moins</strong> de tirs.</p>
-      <p>Le recul, lui, suit le danger marche par marche. Quand la ligne remonte, un tir arrive dans <strong data-n="bas"></strong> des cas. Quand elle court vers son but, dans <strong data-n="haut"></strong>.</p>
-    </div>
-    <figure class="graphe" id="g-taux">
-      <div class="onglets" role="group" aria-label="Choisir une mesure"></div>
-      <figcaption></figcaption>
-      <div class="zone"></div>
-      <p class="note">Les secondes de jeu sont rangées en cinq groupes de même taille. Trait vertical : intervalle de confiance à 95&nbsp;%. Pointillé : moyenne.</p>
-    </figure>
-  </div>
-</section>
-
-<section class="nuit">
-  <div class="cadre deux inverse">
-    <figure class="graphe" id="g-matchs">
-      <figcaption>Taux de tir dans chaque match, selon que la ligne remonte ou recule</figcaption>
-      <div class="zone"></div>
-      <p class="note">Un trait par match. Tiers des secondes où la ligne recule le moins, contre tiers où elle recule le plus.</p>
-    </figure>
-    <div class="texte">
-      <h2 data-n="matchs"></h2>
-      <p>Une moyenne peut cacher deux matchs bizarres. J’ai refait le calcul match par match : le taux de tir monte à chaque fois.</p>
-      <p>Il monte aussi quand je retire les contre-attaques, où tout le monde court : le taux est multiplié par <span data-n="place"></span> sur les seules attaques placées.</p>
-    </div>
-  </div>
-</section>
-
-<section class="nuit modele">
-  <div class="cadre">
-    <h2>Le modèle gagne un peu. J’ai mesuré combien.</h2>
-    <div class="trois">
-      <div class="texte">
-        <p>Je donne au modèle la position et la vitesse du ballon. Puis je lui ajoute la ligne. Chaque match est prédit par un modèle qui ne l’a jamais vu.</p>
-        <p>Prenez deux secondes au hasard, une suivie d’un tir et une sans. Le modèle reconnaît la bonne <strong data-n="auc0"></strong> fois sur 100 avec le ballon seul, <strong data-n="auc1"></strong> avec la ligne.</p>
-        <p>Le gain est petit, et il est réel : il reste positif quand je retire des matchs au sort. La place du ballon dit déjà presque tout.</p>
-      </div>
-      <figure class="graphe" id="g-ajout">
-        <figcaption>Ce que chaque mesure ajoute au ballon seul, en points</figcaption>
-        <div class="zone"></div>
-        <p class="note">Un trait qui touche zéro : la mesure n’apporte rien de sûr.</p>
-      </figure>
-      <figure class="graphe" id="g-calib">
-        <figcaption>Quand il annonce 40&nbsp;%, le tir arrive-t-il 40 fois sur 100&nbsp;?</figcaption>
-        <div class="zone"></div>
-        <p class="note">Sur la diagonale, le risque annoncé est exact.</p>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="papier" id="methode">
-  <div class="cadre">
-    <h2>De la vidéo au chiffre</h2>
-    <ol class="etapes">
-      <li><h3>Partir de vraies positions</h3><p>SkillCorner publie 20 matchs du championnat australien 2024-2025. Les positions sont tirées de l’image télévisée : <span data-n="images"></span> images, <span data-n="tirs"></span> tirs, <span data-n="buts"></span> buts.</p></li>
-      <li><h3>Trouver la ligne</h3><p>Je garde les quatre joueurs de champ les plus proches de leur but, à moins de 14 mètres du dernier. Sans cette limite, un milieu qui traîne fausse la mesure.</p></li>
-      <li><h3>Vérifier la mesure</h3><p>SkillCorner calcule aussi la hauteur de la ligne. Sur <span data-n="ctrl"></span> possessions, l’écart médian entre leur chiffre et le mien est de <strong data-n="ecart"></strong>.</p></li>
-      <li><h3>Poser la question</h3><p>Pour chaque seconde dans la moitié adverse : y a‑t‑il un tir dans les dix secondes ? Je garde les moments où la caméra voit au moins trois défenseurs de la ligne, soit <span data-n="secondes"></span> secondes.</p></li>
-      <li><h3>Comparer ce qui est comparable</h3><p>Près du but, on tire plus. Je compare donc les situations à distance égale, en quatre zones, avant de regarder la ligne.</p></li>
-      <li><h3>Douter du résultat</h3><p>Deux secondes voisines se ressemblent. Pour l’intervalle de confiance, je tire au sort des matchs entiers, mille fois.</p></li>
-    </ol>
-    <figure class="extrait"><figcaption>Le cœur de la mesure, en Python</figcaption><pre tabindex="0"><code>def ligne(x):
-    ordre = np.argsort(-x)[:4]                      # les 4 plus proches de leur but
-    return ordre[x[ordre] >= x[ordre[0]] - 14]      # à moins de 14 m du dernier
-
-k = ligne(x)
-recul = np.nanmean(x[k] - avant[k])                 # mètres parcourus vers le but en 1 seconde</code></pre></figure>
-  </div>
-</section>
-
-<section class="nuit" id="limites">
-  <div class="cadre deux">
-    <div class="texte colle"><h2>Ce que cette étude ne dit pas</h2></div>
-    <div class="liste">
-      <article><h3>Que reculer provoque le tir</h3><p>Une défense recule aussi parce qu’elle est déjà en danger. Le recul est un signal d’alarme. Il ne dit pas qu’il fallait rester haut.</p></article>
-      <article><h3>Qu’il faut laisser des espaces</h3><p>Une ligne étirée correspond souvent à un ballon loin sur un côté, au début d’une action. Le grand espace accompagne ces moments calmes.</p></article>
-      <article><h3>Que cela vaut partout</h3><p>Vingt matchs, un seul championnat. Il faudrait refaire la mesure en Europe ou à la CAN avant d’en faire une règle.</p></article>
-      <article><h3>Où sont les joueurs hors champ</h3><p>La caméra ne voit pas tout le monde. Les autres positions sont estimées par SkillCorner, et je les montre en pointillé.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="papier">
-  <div class="cadre deux">
-    <div class="texte colle"><h2>Ce qu’un staff pourrait en faire</h2></div>
-    <div class="liste">
-      <article><h3>Trier la vidéo</h3><p>Sortir d’un match les séquences où la ligne recule vite, au lieu de tout revoir. L’analyste ouvre directement les bons moments.</p></article>
-      <article><h3>Préparer un adversaire</h3><p>Repérer à quelle distance du but sa défense commence à céder du terrain, et sur quel type d’attaque.</p></article>
-      <article><h3>Suivre un travail à l’entraînement</h3><p>Une défense travaille à tenir sa ligne : mesurer d’une semaine à l’autre si elle recule plus tard.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="nuit fin" id="code">
-  <div class="cadre">
-    <h2>Tout est ouvert, tout se relance.</h2>
-    <p>Quatre scripts Python, du téléchargement des matchs jusqu’aux chiffres de cette page.</p>
-    <p class="liens"><a class="bouton" href="https://github.com/driss077/driss077.github.io/tree/main/ligne/code">Lire le code</a><a class="lien" href="../#contact">Me contacter</a></p>
-    <p class="sources">Données de suivi : <a href="https://github.com/SkillCorner/opendata">SkillCorner Open Data</a>, publiées avec PySport, licence MIT. La définition de la ligne à quatre joueurs et 14 mètres vient du <a href="https://github.com/DylanTombs/data-science-projects/tree/main/football">projet football de Dylan Tombs</a>, qui m’a donné envie de faire cette étude.</p>
-  </div>
-</section>
-</main>
-<script src="donnees.js"></script>
-<script src="ligne.js"></script>
+<main id="vue" tabindex="-1"></main>
+<div class="annonce" role="status" aria-live="polite"></div>
+<noscript><p style="padding:40px">La ligne a besoin de JavaScript pour rejouer les matchs.</p></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

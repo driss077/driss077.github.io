@@ -37,7 +37,7 @@ def un_match(match):
         if d.sum() >= 8:
             x = m["xy"][i, d, 0] * sens(m, i, e)
             controle.append((m["longueur"] / 2 - x.max(), r.last_defensive_line_height_start))
-    return pd.DataFrame(lignes), pd.DataFrame(controle, columns=["moi", "skillcorner"]), len(m["image"]), len(tirs), int(tirs.lead_to_goal.sum())
+    return pd.DataFrame(lignes), pd.DataFrame(controle, columns=["moi", "skillcorner"]), len(m["image"]), len(tirs), infos["home_team_score"] + infos["away_team_score"]
 
 
 if __name__ == "__main__":
