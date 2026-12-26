@@ -1,0 +1,6 @@
+/* Accueil : aperçu de l'étude « La ligne » (page complète dans ligne/) */
+.lig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px clamp(32px, 5vw, 88px); align-items: center; padding: clamp(72px, 10vw, 150px) var(--pad); background: var(--encre); }
+.lig__txt { display: grid; gap: 24px; justify-items: start; } .lig .d2, .lig p { margin: 0; } .lig .p { color: var(--tx-2); max-width: 32em; }
+.lig__res { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; max-width: 32em; font-size: 17px; line-height: 1.45; } .lig__res b { font: 400 clamp(56px, 6vw, 88px)/1 var(--fd); letter-spacing: -.03em; color: var(--clair); }
+.lig__vue { display: block; } .lig__vue canvas { display: block; width: 100%; aspect-ratio: 1 / 1; }
+@media (max-width: 860px) { .lig { grid-template-columns: minmax(0, 1fr); } }
