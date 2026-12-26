@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="assets/css/da-encre.css">
 <link rel="stylesheet" href="assets/css/projets.css">
 <link rel="stylesheet" href="assets/css/etudes.css">
+<link rel="stylesheet" href="assets/css/ligne-apercu.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -142,6 +143,17 @@
   <div class="vitrine" id="vitrine"></div>
 </section>
 
+<!-- ===================== LA LIGNE : étude football, données réelles (page : ligne/, aperçu : assets/js/ligne-apercu.js) ===================== -->
+<section class="lig" id="ligne" aria-labelledby="t-lig">
+  <div class="lig__txt">
+    <h2 class="d2" id="t-lig">Avant le tir,<br>la ligne recule.</h2>
+    <p class="p">Une étude sur le football, avec de vraies données : 20 matchs professionnels, chaque joueur localisé dix fois par seconde. J’y cherche ce qui trahit une défense juste avant un tir.</p>
+    <p class="lig__res"><b>18&nbsp;%</b><span>de tirs dans les dix secondes quand la défense recule vite, contre 8&nbsp;% quand elle remonte, à distance égale du but.</span></p>
+    <a class="btn" href="ligne/">Lire l’étude</a>
+  </div>
+  <a class="lig__vue" href="ligne/" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
+</section>
+
 <!-- ===================== ÉTUDES (assets/js/etudes.js, etudes-vue.js) ===================== -->
 <section id="etudes" class="etudes" aria-labelledby="t-etu">
   <div class="eta">
@@ -174,7 +186,7 @@
     <div class="sf">
       <article><h3 class="d3">Applications web et mobiles</h3><div><p>Des sites que le client met à jour seul, des outils internes qui remplacent les tableurs, des applications mobiles qui marchent sans réseau.</p><p class="sf__o">Laravel, Angular, Flutter, WordPress, API REST</p></div><p class="sf__v">À voir dans <a href="#projet-marche">Marché+</a>, <a href="#projet-xaalis">Xaalis</a></p></article>
       <article><h3 class="d3">Données et décisionnel</h3><div><p>Des chargements contrôlés, un entrepôt modélisé pour l’analyse, des rapports qui donnent le même chiffre à tout le monde.</p><p class="sf__o">SQL Server, SSIS, SSRS, MySQL, MongoDB, Python</p></div><p class="sf__v">À voir dans <a href="#projet-sandaga">Sandaga</a>, <a href="#projet-hivernage">Hivernage</a>, <a href="#projet-serere">Sérère</a></p></article>
-      <article><h3 class="d3">Intelligence artificielle</h3><div><p>Des modèles à la bonne taille : classer un message, repérer une anomalie, retrouver le bon passage. Et une explication pour chaque réponse.</p><p class="sf__o">Python, scikit-learn, NLP, recherche documentaire</p></div><p class="sf__v">À voir dans <a href="#projet-guichet">Guichet</a>, <a href="#projet-vigie">Vigie</a>, <a href="#projet-alinea">Alinéa</a>, <a href="#projet-sunudiag">SunuDiag</a></p></article>
+      <article><h3 class="d3">Intelligence artificielle</h3><div><p>Des modèles à la bonne taille : classer un message, repérer une anomalie, retrouver le bon passage. Et une explication pour chaque réponse.</p><p class="sf__o">Python, scikit-learn, NLP, recherche documentaire</p></div><p class="sf__v">À voir dans <a href="ligne/">La ligne</a>, <a href="#projet-guichet">Guichet</a>, <a href="#projet-vigie">Vigie</a>, <a href="#projet-alinea">Alinéa</a>, <a href="#projet-sunudiag">SunuDiag</a></p></article>
       <article><h3 class="d3">Big Data et mise en service</h3><div><p>Le traitement réparti quand le volume le demande, puis tout ce qu’il faut pour livrer : conteneurs, serveurs, versions.</p><p class="sf__o">Spark, Kafka, Airflow, Docker, Kubernetes, Git</p></div><p class="sf__v">À voir dans <a href="#projet-scoring">Scoring</a>, <a href="#projet-football">Football</a>, <a href="#projet-hpc">Huit cœurs</a></p></article>
     </div>
   </div>
@@ -324,6 +336,7 @@
 <script src="assets/js/etudes.js"></script>
 <script src="assets/js/projets.js"></script>
 <script src="assets/js/etudes-vue.js"></script>
+<script src="assets/js/ligne-apercu.js"></script>
 <script src="assets/js/signature.js"></script>
 <script src="assets/js/torch.js"></script>
 <script type="module" src="assets/js/hero3d.js"></script>
