@@ -2,7 +2,7 @@
 
 Ce qui annonce un tir au football : l'espace entre les défenseurs, ou la vitesse à laquelle ils reculent ?
 
-Page de l'étude : https://idrissa-diasse.vercel.app/ligne/
+Application : https://idrissa-diasse.vercel.app/ligne/
 
 ## Relancer l'étude
 
@@ -13,10 +13,17 @@ pip install -r requirements.txt
 python 1_telecharger.py   # 20 matchs, 878 863 images
 python 2_mesurer.py       # la ligne, seconde par seconde, et le contrôle contre SkillCorner
 python 3_tester.py        # taux à distance égale, modèle avec et sans la ligne (environ 30 s)
-python 4_exporter.py      # écrit ../donnees.js, lu par la page
+python 4_exporter.py      # écrit ../donnees.js, lu par l'aperçu de la page d'accueil
+python 5_app.py           # écrit ../matchs/ et ../app-donnees.json, lus par l'application (environ 30 s)
 ```
 
-`ligne.py` contient la mesure, partagée par les scripts 2, 3 et 4.
+`ligne.py` contient la mesure, partagée par tous les scripts.
+
+## L'application
+
+Dans `../` : `index.html`, `app.css` et un module par écran dans `js/`. Aucune étape de construction, aucune dépendance. Pour l'essayer : `python -m http.server` à la racine du dépôt, puis `http://localhost:8000/ligne/`.
+
+Chaque match pèse environ 300 Ko : deux images par seconde, en entiers de 16 bits, par différences, compressés. Le simulateur refait en JavaScript le calcul du modèle Python (écart maximal constaté : 2e-16).
 
 ## Résultats
 
